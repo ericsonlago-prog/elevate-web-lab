@@ -1,3 +1,4 @@
+function canonical(v){if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';if(v!==null&&typeof v==='object')return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';return JSON.stringify(v);}
 // Local-first experimental operation journal. No network or real study content.
 export function openJournal(profile, storage=localStorage) {
  if (!profile || typeof profile !== 'string') throw Error('Profile required');
@@ -8,7 +9,7 @@ export function openJournal(profile, storage=localStorage) {
   const map=new Map(read().map(o=>[o.id,o]));
   for(const o of incoming){
    if(!o || typeof o.id!=='string'||o.profile!==profile||!Number.isSafeInteger(o.clock)||o.clock<1) throw Error('Invalid operation');
-   if(map.has(o.id)&&JSON.stringify(map.get(o.id))!==JSON.stringify(o)) throw Error('Operation ID collision');
+   if(map.has(o.id)&&canonical(map.get(o.id))!==canonical(o)) throw Error('Operation ID collision');
    map.set(o.id,o);
   }
   const result=[...map.values()].sort((a,b)=>a.clock-b.clock||a.id.localeCompare(b.id));
