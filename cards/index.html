@@ -348,7 +348,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&imm)immersive(false
 
 // Studio settings, persistent across visits.
 const PREFKEY='elevatecards-studio-prefs-v2';let pref={theme:'coquette',night:false};try{pref={...pref,...JSON.parse(localStorage.getItem(PREFKEY)||'{}')}}catch(e){}
-function setPrefs(theme,night){pref={theme,night};document.body.dataset.theme=theme;document.body.dataset.night=String(night);for(const id of ['themeLobby','themeStudy'])$(id).value=theme;for(const id of ['nightLobby','nightStudy'])$(id).textContent=night?'☀ Day mode':'☾ Night mode';try{localStorage.setItem(PREFKEY,JSON.stringify(pref))}catch(e){}if(typeof refreshColorPickers==='function'&&typeof colorPickers!=='undefined')refreshColorPickers();}
+function setPrefs(theme,night){pref={theme,night};document.body.dataset.theme=theme;document.body.dataset.night=String(night);for(const id of ['themeLobby','themeStudy'])$(id).value=theme;for(const id of ['nightLobby','nightStudy'])$(id).textContent=night?'☀ Day mode':'☾ Night mode';try{localStorage.setItem(PREFKEY,JSON.stringify(pref))}catch(e){}if(document.querySelector('.colorPicker'))refreshColorPickers();}
 if(pref.theme==='academia'||!document.querySelector('#themeLobby option[value="'+pref.theme+'"]'))pref.theme='coquette';setPrefs(pref.theme,pref.night);
 for(const id of ['themeLobby','themeStudy'])$(id).addEventListener('change',e=>setPrefs(e.target.value,pref.night));
 for(const id of ['nightLobby','nightStudy'])$(id).addEventListener('click',()=>setPrefs(pref.theme,!pref.night));
